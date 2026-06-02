@@ -28,8 +28,8 @@ def find_target(array, target):
         elif suma == target:
             respuesta.append(l)
             respuesta.append(r)
+            return respuesta
     
-    return respuesta
 
 
 print(find_target([2, 7, 11, 15, 18, 20], 35))

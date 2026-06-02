@@ -1,23 +1,22 @@
-from collections import defaultdict
-from typing import List
 
-def groupAnagrams(strs: List[str]) -> List[List[str]]:
-    # 1. Initialize a hash map where the default value is a list.
-    #    Key: Sorted string (the canonical form/pattern)
-    #    Value: List of original strings (the anagrams)
-    anagram_groups = defaultdict(list)
+def groupAnagrams(strs):
+    # 1. Inicializamos un diccionario estándar vacío
+    #    Clave: String ordenado (forma canónica)
+    #    Valor: Lista de strings originales (anagramas)
+    anagram_groups = {}
 
     for s in strs:
-        # 2. Get the canonical key: Sort the characters of the current string 's'.
-        #    Example: "eat" -> ['e', 'a', 't'] -> "aet"
-        #    Example: "tea" -> ['t', 'e', 'a'] -> "aet"
-        #    The sorted list of characters is joined back into a string to be used as the key.
+        # 2. Obtenemos la clave canónica ordenando los caracteres
         key = "".join(sorted(s))
 
-        # 3. Append the original string 's' to the list associated with this key.
+        # 3. Si la clave no existe en el diccionario, la inicializamos con una lista vacía
+        if key not in anagram_groups:
+            anagram_groups[key] = []
+        
+        # Agregamos el string original a su grupo correspondiente
         anagram_groups[key].append(s)
 
-    # 4. The result is the list of all the values (the lists of anagrams) from the hash map.
+    # 4. Retornamos la lista con todos los valores del diccionario
     return list(anagram_groups.values())
 
 # --- Examples ---

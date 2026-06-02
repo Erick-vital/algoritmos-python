@@ -1,24 +1,27 @@
 
-def findTheDifference(s: str, t: str) -> str:
+def two_sum_hashmap_clasico(nums, target):
+    """
+    Encuentra los índices de Two Sum usando un Mapa Hash (Diccionario) 
+    e iterando solo sobre los índices (O(n)).
+    """
     
-    conteo = {}
-    cadena = s + t
-    for i in cadena:
-        conteo[i] = conteo.get(i, 0) + 1
+    # El diccionario almacena {valor: indice}
+    mapa_vistos = {}
+
+    for i in range(len(nums)):
+        num_actual = nums[i]
+
+        complemento = target - num_actual
+
+        if complemento in  mapa_vistos:
+            return [mapa_vistos[complemento], i]
+        
+        mapa_vistos[num_actual] = i
     
-    for i in conteo:
-        if conteo[i] == 1:
-            return i
 
+# Ejemplo de uso:
+nums_ejemplo = [10, 3, 7, 5]
+target_ejemplo = 15
 
-print(findTheDifference("abcd", "abcde"))
-
-
-
-
-
-
-
-
-
-
+indices_resultado = two_sum_hashmap_clasico(nums_ejemplo, target_ejemplo)
+print(f"Los índices que suman 15 son: {indices_resultado}") 
