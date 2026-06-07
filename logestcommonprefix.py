@@ -1,3 +1,7 @@
+
+"""
+este problema usa la tecnica llamada horizontal scanning
+"""
 def longestCommonPrefix(strs):
     """
     Encuentra el prefijo común más largo entre un array de strings.
@@ -17,7 +21,7 @@ def longestCommonPrefix(strs):
         #    a) Reducir el prefijo en un carácter (quitar el último carácter)
         #    b) Si el prefijo se vuelve una cadena vacía, significa que no hay
         #       prefijo común en absoluto, por lo que podemos retornar "".
-        while current_string.find(prefix) != 0:
+        while not strs[i.startswith(prefix)]:
             prefix = prefix[:-1]  # Reduce el prefijo
             if not prefix:
                 return ""
