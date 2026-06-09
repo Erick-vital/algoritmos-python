@@ -129,6 +129,35 @@ PROBLEMAS = {
         "output": "True",
         "archivo": "twopointers/palindromo.py",
     },
+    "Container With Most Water": {
+        "descripcion": (
+            "Dado un arreglo de alturas, encuentra dos lineas que junto con "
+            "el eje X formen el contenedor que pueda almacenar mas agua. Usa "
+            "dos punteros para evaluar el area maxima."
+        ),
+        "input": "height = [1, 8, 6, 2, 5, 4, 8, 3, 7]",
+        "output": "49",
+        "archivo": "twopointers/contenedor_con_mas_agua.py",
+    },
+    "Maximum Sum Subarray of Size K": {
+        "descripcion": (
+            "Dado un arreglo de numeros y un entero k, encuentra la suma "
+            "maxima de cualquier subarreglo contiguo que tenga exactamente "
+            "k elementos usando ventana deslizante."
+        ),
+        "input": "arr = [2, 1, 5, 1, 3, 2], k = 3",
+        "output": "9",
+        "archivo": "slidingwindow/max_sub_array_of_k.py",
+    },
+    "Longest Substring Without Repeating Characters": {
+        "descripcion": (
+            "Dada una cadena, encuentra la longitud de la subcadena mas larga "
+            "sin caracteres repetidos usando ventana deslizante."
+        ),
+        "input": '"abcabcbb"',
+        "output": "3",
+        "archivo": "slidingwindow/longest_sub_string.py",
+    },
 }
 
 

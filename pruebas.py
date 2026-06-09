@@ -1,17 +1,23 @@
-def prefijoLargo(array):
+def norepetido(cadena):
 
-    prefijo = array[0]
+    vistos = {}
 
-    for i in range(1, len(array)):
+    for i in range(len(cadena) ):
 
-        while not array[i].startswith(prefijo):
-            prefijo = prefijo[:-1]
-
-            if not prefijo:
-                return ""
+        if cadena[i] in vistos:
+            vistos[cadena[i]] += 1 
+        else:
+            vistos[cadena[i]] = 1
     
-    return prefijo
+    for i in range(len(cadena)):
+        if cadena[i] in vistos and vistos[cadena[i]] == 1:
+            return i
+    
+    return -1
+    
 
 
 
-print(prefijoLargo(["flower","flow","flight"]))
+
+
+print(norepetido("leetcode"))

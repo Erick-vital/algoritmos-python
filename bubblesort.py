@@ -1,15 +1,12 @@
 def bubblesort(lista):
+    n = len(lista) -1
 
-    for i in  range (len(lista) - 1):
-        for j in lista:
-            if lista[i] > lista[i +1]:
-                swap = lista[i+ 1]
-                lista[i+1] = lista[i]
-                lista[i] = swap
-                
-    
-    print(lista)
+    for i in range(n):
+        for j in range(n - i):
+            if lista[j] > lista[j + 1]:
+                lista[j], lista[j + 1] = lista[j + 1], lista[j]
+
     return lista
 
 
-bubblesort([1, 5, 3, 4, 9, 6])
+print(bubblesort([1, 51, 3, 4, 9, 11, 99, 80, 150, 1000]))
